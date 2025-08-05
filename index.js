@@ -27,6 +27,11 @@ const inventory = [
  */
 function logNames(items) {
   // TODO: use `forEach`
+  const food = function (item) {
+    // console.log(item.name);
+  };
+
+  items.forEach(food);
 }
 
 /**
@@ -35,6 +40,8 @@ function logNames(items) {
  */
 function getUppercaseNames(items) {
   // TODO: use `map`
+  const uppercase = items.map((item) => item.name.toUpperCase());
+  console.log("uppercase", uppercase);
 }
 
 /**
@@ -42,9 +49,12 @@ function getUppercaseNames(items) {
  * @param {number} id - id of the item to find
  * @returns {Item} - the item in `items` with the given `id`
  */
+
 function getItemById(items, id) {
   // TODO: use `find`
+  const findId = items.find((item) => item.id === id);
 }
+console.log(getItemById(inventory));
 
 /**
  * @param {Item[]} items - array of items
@@ -53,7 +63,12 @@ function getItemById(items, id) {
  */
 function getItemPriceByName(items, name) {
   // TODO: use a loop!
+  const prices = [];
+  for (let i = 0; i < items.price; i++) {
+    let item = items[i];
+  }
 }
+console.log(getItemPriceByName(inventory));
 
 /**
  * @param {Item[]} items - array of items
@@ -95,15 +110,15 @@ console.log(
   `It would cost $${totalCost?.toFixed(2)} to purchase everything in stock.`
 );
 
-const itemId = prompt("Enter the ID of an item:", "1");
-console.log(`The item with id #${itemId} is:`);
-console.log(getItemById(inventory, +itemId));
+// const itemId = prompt("Enter the ID of an item:", "1");
+// console.log(`The item with id #${itemId} is:`);
+// console.log(getItemById(inventory, +itemId));
 
-const itemName = prompt("Enter the name of an item:", "apple");
-console.log(
-  `The price of ${itemName} is ${getItemPriceByName(inventory, itemName)}.`
-);
+// const itemName = prompt("Enter the name of an item:", "apple");
+// console.log(
+//   `The price of ${itemName} is ${getItemPriceByName(inventory, itemName)}.`
+// );
 
-const category = prompt("Enter a category you would like to see:", "fruit");
-console.log(`The items in the ${category} category are:`);
-console.log(getItemsByCategory(inventory, category));
+// const category = prompt("Enter a category you would like to see:", "fruit");
+// console.log(`The items in the ${category} category are:`);
+// console.log(getItemsByCategory(inventory, category));
